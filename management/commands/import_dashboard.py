@@ -9,6 +9,7 @@ from utils.setting_handler import save_setting
 
 class Command(BaseCommand):
     """Import journal data used by the dashboard"""
+
     help = "Import journal data used by the dashboard"
 
     def add_arguments(self, parser):
@@ -17,12 +18,7 @@ class Command(BaseCommand):
         )
 
     def update_frequency(self, journal, freq):
-        save_setting(
-            "plugin:health_dashboard",
-            "publication_frequency",
-            journal,
-            freq
-        )
+        save_setting("plugin:health_dashboard", "publication_frequency", journal, freq)
 
     def handle(self, *args, **options):
         import_file = options.get("import_file")
@@ -47,16 +43,14 @@ class Command(BaseCommand):
                         if row[c].strip() == "TRUE":
                             category, _ = Category.objects.get_or_create(label=c)
                             JournalCategory.objects.get_or_create(
-                                journal=j,
-                                category=category
+                                journal=j, category=category
                             )
                     if "Campus Affiliation" in row:
                         category, _ = Category.objects.get_or_create(
                             label=row["Campus Affiliation"]
                         )
                         JournalCategory.objects.get_or_create(
-                            journal=j,
-                            category=category
+                            journal=j, category=category
                         )
                     if "Publication Frequency Target" in row:
                         freq = row["Publication Frequency Target"]
@@ -70,4 +64,3 @@ class Command(BaseCommand):
                             self.update_frequency(j, 4)
                 else:
                     print(f"Journal not found {row['id']}")
-

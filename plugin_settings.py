@@ -14,6 +14,7 @@ VERSION = "1.0"
 SHORT_NAME = "health_dashboard"
 MANAGER_URL = "dashboard"
 
+
 def install():
     plugin, created = models.Plugin.objects.get_or_create(
         name=SHORT_NAME,
@@ -22,26 +23,27 @@ def install():
             "enabled": True,
             "version": VERSION,
             "display_name": DISPLAY_NAME,
-        }
+        },
     )
 
     if created:
-        print(f'Plugin {PLUGIN_NAME} installed.')
+        print(f"Plugin {PLUGIN_NAME} installed.")
     elif plugin.version != VERSION:
-        print(f'Plugin updated: {VERSION} -> {plugin.version}')
+        print(f"Plugin updated: {VERSION} -> {plugin.version}")
         plugin.version = VERSION
         plugin.display_name = DISPLAY_NAME
         plugin.save()
     else:
-        print(f'Plugin {PLUGIN_NAME} is already installed.')
+        print(f"Plugin {PLUGIN_NAME} is already installed.")
 
     update_settings(
-        file_path='plugins/health_dashboard/install/settings.json',
+        file_path="plugins/health_dashboard/install/settings.json",
     )
 
 
 # def register_for_events():
 #     pass
+
 
 def hook_registry():
     pass
