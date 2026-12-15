@@ -7,6 +7,7 @@ from django.utils import timezone
 from django.db.models import Count
 from django.db.models import Max
 from django.db.models import Q
+from django.db.models.functions import Coalesce
 
 from journal.models import Journal
 from core.models import Role, SettingValue
@@ -120,7 +121,7 @@ def dashboard(request):
             # Incomplete articles that have stalled in a pre-publication stage
             incomplete_articles = j.article_set.filter(stage__in=incomplete_stages)
             incomplete_articles = incomplete_articles.annotate(
-                last_action=Max("workflowlog__timestamp")
+                last_action=Coalesce(Max("workflowlog__timestamp"), "date_submitted")
             )
             threshold = timedelta(
                 days=int(
