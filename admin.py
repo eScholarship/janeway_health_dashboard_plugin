@@ -7,6 +7,7 @@ from .models import Category, JournalCategory
 class CategoryAdmin(admin.ModelAdmin):
     pass
 
+
 @admin.register(JournalCategory)
 class JournalCategoryAdmin(admin.ModelAdmin):
     pass
