@@ -51,10 +51,6 @@ jobs:
         python -m pip install --upgrade pip
         pip install -r requirements.txt
         pip install ruff coverage
-    - name: Install xmllint
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --fix-missing libxml2-utils
     - name: Check code formatting with Ruff
       run: |
         echo "Running formatting check..."
